@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dra. Verónica Corona · Odontología en Vicente López</title>
+<meta name="description" content="Odontología con calma y tecnología, frente al río. Av. Maipú 1585, Vicente López. Pedí tu turno por WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--navy:#1e2a4a;--azul:#3b5bdb;--celeste:#dbe4ff;--niebla:#f5f7ff;--rosa:#f4c7c3;--oro:#d9a441;--gris:#5c6477;--wa:#25d366;--borde:#e1e6f5}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"DM Sans",system-ui,sans-serif;color:var(--navy);background:#fff;line-height:1.6;overflow-x:hidden}
+  a{color:inherit}
+  button,input,select{font-family:inherit}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+  h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.1}
+
+  #progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--azul),var(--oro));z-index:60}
+  .demo-bar{background:var(--navy);color:#fff;font-size:13px;text-align:center;padding:8px 12px}
+  .demo-bar b{color:var(--oro)}
+
+  nav{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);transition:box-shadow .3s}
+  nav.scrolled{box-shadow:0 6px 20px rgba(30,42,74,.08)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
+  .logo{text-decoration:none;line-height:1.1}
+  .logo b{font-family:"DM Serif Display",serif;font-weight:400;font-size:21px;display:block}
+  .logo small{font-size:12px;color:var(--gris);letter-spacing:.08em;text-transform:uppercase}
+  .nav-links{display:flex;gap:24px;font-weight:600;font-size:15px}
+  .nav-links a{text-decoration:none;color:var(--gris)}
+  .nav-links a:hover{color:var(--azul)}
+  @media(max-width:760px){.nav-links{display:none}}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 22px;border-radius:99px;font-weight:700;font-size:16px;text-decoration:none;border:0;cursor:pointer;transition:transform .15s, box-shadow .15s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(59,91,219,.22)}
+  .btn-azul{background:var(--azul);color:#fff}
+  .btn-wa{background:var(--wa);color:#063b1b}
+  .btn-line{background:#fff;color:var(--navy);border:1.5px solid var(--borde)}
+  .btn-sm{padding:10px 16px;font-size:14px}
+
+  /* HERO con río */
+  .hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#eef2ff 0%,#fdf6ee 70%)}
+  .sun{position:absolute;top:60px;right:12%;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,#ffd98a,#f4b860 60%,transparent 70%);opacity:.8;animation:glow 6s ease-in-out infinite}
+  @keyframes glow{50%{transform:scale(1.08);opacity:1}}
+  @media(max-width:600px){.sun{width:80px;height:80px;top:24px;right:5%}}
+  .waves{position:absolute;left:0;right:0;bottom:0;height:120px}
+  .waves svg{position:absolute;bottom:0;width:200%;height:100%}
+  .w1{animation:wave 14s linear infinite;opacity:.55}
+  .w2{animation:wave 9s linear infinite reverse;opacity:.75}
+  .w3{animation:wave 20s linear infinite}
+  @keyframes wave{to{transform:translateX(-50%)}}
+  .boat{position:absolute;bottom:86px;left:-60px;font-size:30px;animation:sail 38s linear infinite}
+  @keyframes sail{to{transform:translateX(calc(100vw + 120px))}}
+  .hero .wrap{position:relative;padding-top:80px;padding-bottom:190px;max-width:860px;text-align:center}
+  .pill{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--borde);padding:7px 14px;border-radius:99px;font-size:14px;font-weight:600;margin-bottom:22px}
+  .dot{width:9px;height:9px;border-radius:50%;background:#22c55e;animation:pulse 1.8s infinite}
+  .dot.off{background:#ef4444;animation:none}
+  @keyframes pulse{70%{box-shadow:0 0 0 10px rgba(34,197,94,0)}0%{box-shadow:0 0 0 0 rgba(34,197,94,.6)}}
+  .hero h1{font-size:clamp(40px,7vw,76px);margin-bottom:18px}
+  .hero h1 i{color:var(--azul)}
+  .lead{font-size:18px;color:var(--gris);max-width:34em;margin:0 auto 28px}
+  .btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+  .trust{display:flex;gap:30px;justify-content:center;margin-top:34px;flex-wrap:wrap}
+  .trust b{display:block;font-family:"DM Serif Display",serif;font-weight:400;font-size:36px;color:var(--azul);line-height:1}
+  .trust span{font-size:13px;color:var(--gris)}
+
+  section{padding:84px 0}
+  .kicker{color:var(--azul);font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
+  h2{font-size:clamp(32px,4.8vw,50px);margin-bottom:12px}
+  .sub{color:var(--gris);font-size:17px;max-width:38em;margin-bottom:34px}
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s, transform .7s}
+  .reveal.in{opacity:1;transform:none}
+  .d1{transition-delay:.1s}.d2{transition-delay:.2s}
+
+  /* Termómetro del miedo */
+  .fear{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center;background:var(--niebla);border:1px solid var(--borde);border-radius:30px;padding:40px}
+  @media(max-width:860px){.fear{grid-template-columns:1fr;padding:26px}}
+  .face{width:180px;height:180px;margin:0 auto 18px;display:block}
+  .face .mouth{transition:d .4s}
+  input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:10px;border-radius:99px;background:linear-gradient(90deg,#86efac,#fde68a,#fca5a5);outline:none}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:#fff;border:3px solid var(--azul);cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.15)}
+  input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid var(--azul);cursor:pointer}
+  .scale{display:flex;justify-content:space-between;font-size:13px;color:var(--gris);margin-top:8px}
+  .fear-msg{background:#fff;border:1px solid var(--borde);border-radius:22px;padding:24px;min-height:200px}
+  .fear-msg h3{font-size:26px;margin-bottom:8px}
+  .fear-msg ul{list-style:none;margin:10px 0 18px}
+  .fear-msg li{padding:6px 0 6px 28px;position:relative;color:var(--gris)}
+  .fear-msg li::before{content:"✓";position:absolute;left:0;color:var(--azul);font-weight:700}
+  .fade{animation:fade .4s both}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  /* Pasos */
+  .steps{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  @media(max-width:860px){.steps{grid-template-columns:1fr 1fr}}
+  @media(max-width:520px){.steps{grid-template-columns:1fr}}
+  .stp{background:#fff;border:1px solid var(--borde);border-radius:22px;padding:22px;position:relative;transition:transform .25s, box-shadow .25s, border-color .25s}
+  .stp.active{transform:translateY(-6px);box-shadow:0 18px 34px rgba(59,91,219,.15);border-color:var(--azul)}
+  .stp .n{width:42px;height:42px;border-radius:50%;background:var(--celeste);color:var(--azul);display:grid;place-items:center;font-weight:700;margin-bottom:12px;transition:background .25s,color .25s}
+  .stp.active .n{background:var(--azul);color:#fff}
+  .stp h3{font-size:21px;margin-bottom:6px}
+  .stp p{font-size:14.5px;color:var(--gris)}
+  .bar{height:6px;background:var(--celeste);border-radius:99px;margin-top:22px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--azul),var(--oro));transition:width .5s}
+
+  /* Tratamientos en tabs */
+  .ttabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+  .ttab{padding:11px 18px;border-radius:99px;border:1.5px solid var(--borde);background:#fff;font-weight:600;cursor:pointer;transition:all .2s}
+  .ttab.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .tpanel{display:grid;grid-template-columns:120px 1fr;gap:26px;align-items:center;background:var(--niebla);border-radius:26px;padding:30px;border:1px solid var(--borde)}
+  @media(max-width:600px){.tpanel{grid-template-columns:1fr;text-align:center}}
+  .tpanel .big{font-size:80px;line-height:1;text-align:center}
+  .tpanel h3{font-size:30px;margin-bottom:8px}
+  .tpanel p{color:var(--gris);margin-bottom:16px}
+
+  /* Turnos */
+  .booking{display:grid;grid-template-columns:1fr 1fr;gap:28px;background:var(--navy);color:#fff;border-radius:30px;padding:36px}
+  @media(max-width:860px){.booking{grid-template-columns:1fr;padding:24px}}
+  .booking > div{min-width:0}
+  .booking h2{color:#fff}
+  .booking .sub{color:#b8c0dc}
+  .step{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--oro);margin:18px 0 10px}
+  .days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+  .day{flex:0 0 auto;width:64px;padding:10px 0;border-radius:16px;border:1.5px solid #34406a;background:#26335a;color:#fff;text-align:center;cursor:pointer;transition:all .15s}
+  .day small{display:block;font-size:11px;opacity:.7;text-transform:uppercase}
+  .day b{font-size:20px}
+  .day.on{background:var(--oro);border-color:var(--oro);color:var(--navy)}
+  .times{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .time{padding:10px 0;border-radius:12px;border:1.5px solid #34406a;background:#26335a;color:#fff;cursor:pointer;font-weight:600}
+  .time.on{background:var(--oro);border-color:var(--oro);color:var(--navy)}
+  .booking select,.booking input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #34406a;background:#26335a;color:#fff;font-size:15px;margin-bottom:10px}
+  .summary{background:#26335a;border:1px dashed #34406a;border-radius:16px;padding:16px;margin:12px 0 16px;font-size:15px;min-height:56px}
+  .summary b{color:var(--oro)}
+
+  .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media(max-width:860px){.quotes{grid-template-columns:1fr}}
+  .q{background:var(--niebla);border:1px solid var(--borde);border-radius:20px;padding:22px}
+  .q .s{color:var(--oro);letter-spacing:2px;margin-bottom:6px}
+  .q p{font-size:15.5px}
+
+  .faq details{border-bottom:1px solid var(--borde);padding:18px 0}
+  .faq summary{font-weight:700;font-size:17px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:14px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";color:var(--azul);font-size:24px;line-height:1;transition:transform .3s}
+  .faq details[open] summary::after{transform:rotate(45deg)}
+  .faq p{color:var(--gris);margin-top:10px;animation:fade .35s both}
+
+  .info{display:grid;grid-template-columns:1fr 1.2fr;gap:26px}
+  @media(max-width:860px){.info{grid-template-columns:1fr}}
+  .box{background:#fff;border:1px solid var(--borde);border-radius:22px;padding:26px}
+  .status{display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:16px;margin-bottom:16px}
+  .status.si{background:#dcfce7;color:#166534}.status.no{background:#fee2e2;color:#991b1b}
+  .status b{display:block}
+  .hours{width:100%;border-collapse:collapse;font-size:15px}
+  .hours td{padding:9px 0;border-bottom:1px dashed var(--borde)}
+  .hours td:last-child{text-align:right;font-weight:600}
+  .hours tr.today td{color:var(--azul);font-weight:700}
+  .map{border-radius:22px;overflow:hidden;border:1px solid var(--borde);min-height:360px}
+  .map iframe{width:100%;height:100%;min-height:360px;border:0;display:block}
+
+  footer{background:var(--navy);color:#b8c0dc;font-size:14px;padding:30px 0 100px}
+  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+  .fab{position:fixed;right:18px;bottom:18px;z-index:45;width:62px;height:62px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 25px rgba(0,0,0,.25);transition:transform .2s}
+  .fab:hover{transform:scale(1.08)}
+  .fab::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--wa);animation:ring 2s infinite}
+  @keyframes ring{from{transform:scale(1);opacity:.8}to{transform:scale(1.6);opacity:0}}
+  .fab svg{width:32px;height:32px;fill:#fff}
+  .toast{position:fixed;left:50%;top:86px;transform:translate(-50%,-30px);opacity:0;z-index:70;background:var(--navy);color:#fff;padding:12px 18px;border-radius:14px;font-weight:600;font-size:14px;transition:all .3s;pointer-events:none}
+  .toast.show{transform:translate(-50%,0);opacity:1}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div class="demo-bar"><b>Demo de propuesta</b> · Página de ejemplo hecha para la Dra. Verónica Corona. Tratamientos y textos son de muestra.</div>
+
+<nav id="nav">
+  <div class="wrap">
+    <a href="#" class="logo"><b>Dra. Verónica Corona</b><small>Odontología</small></a>
+    <div class="nav-links">
+      <a href="#miedo">Sin miedo</a>
+      <a href="#tratamientos">Tratamientos</a>
+      <a href="#turnos">Turnos</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+    <a href="#turnos" class="btn btn-azul btn-sm">Pedir turno</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="sun"></div>
+  <div class="wrap">
+    <span class="pill"><span class="dot" id="heroDot"></span><span id="heroStatus">Vicente López · frente al río</span></span>
+    <h1>Ir al dentista también puede ser <i>tranquilo</i>.</h1>
+    <p class="lead">Consultorio renovado, tecnología actual y una vista al río que ayuda a relajarse. Te explicamos todo con paciencia, sin esperas y a tu ritmo.</p>
+    <div class="btns">
+      <a href="#turnos" class="btn btn-azul">📅 Pedir turno</a>
+      <a href="#miedo" class="btn btn-line">Le tengo miedo al dentista</a>
+    </div>
+    <div class="trust">
+      <div><b data-count="4.7" data-dec="1">0</b><span>puntaje en Google</span></div>
+      <div><b data-count="100" data-plus="+">0</b><span>reseñas de pacientes</span></div>
+      <div><b>✓</b><span>turnos sin esperas</span></div>
+    </div>
+  </div>
+  <div class="boat" aria-hidden="true">⛵</div>
+  <div class="waves" aria-hidden="true">
+    <svg class="w1" viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0 60 Q 90 20 180 60 T 360 60 T 540 60 T 720 60 T 900 60 T 1080 60 T 1260 60 T 1440 60 V120 H0z" fill="#a5b4fc"/></svg>
+    <svg class="w2" viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0 75 Q 120 40 240 75 T 480 75 T 720 75 T 960 75 T 1200 75 T 1440 75 V120 H0z" fill="#818cf8"/></svg>
+    <svg class="w3" viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0 92 Q 60 72 120 92 T 240 92 T 360 92 T 480 92 T 600 92 T 720 92 T 840 92 T 960 92 T 1080 92 T 1200 92 T 1320 92 T 1440 92 V120 H0z" fill="#1e2a4a"/></svg>
+  </div>
+</header>
+
+<section id="miedo">
+  <div class="wrap">
+    <div class="fear reveal">
+      <div>
+        <div class="kicker">Para pacientes con miedo</div>
+        <h2>¿Cuánto miedo le tenés al dentista?</h2>
+        <p class="sub">Mové la barra con sinceridad. Te contamos cómo lo trabajamos.</p>
+        <svg class="face" viewBox="0 0 200 200" aria-hidden="true">
+          <circle cx="100" cy="100" r="90" id="faceBg" fill="#bbf7d0" style="transition:fill .4s"/>
+          <circle cx="70" cy="85" r="9" fill="#1e2a4a"/><circle cx="130" cy="85" r="9" fill="#1e2a4a"/>
+          <path id="mouth" d="M60 125 Q100 160 140 125" stroke="#1e2a4a" stroke-width="8" fill="none" stroke-linecap="round" style="transition:d .4s"/>
+          <path id="sweat" d="M150 60 q8 14 0 20 q-8 -6 0 -20z" fill="#60a5fa" opacity="0" style="transition:opacity .4s"/>
+        </svg>
+        <input type="range" id="fearRange" min="0" max="4" step="1" value="0" aria-label="Nivel de miedo">
+        <div class="scale"><span>Nada</span><span>Un poco</span><span>Bastante</span><span>Mucho</span><span>Pánico</span></div>
+      </div>
+      <div class="fear-msg" id="fearMsg"></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="kicker reveal">Tu primera consulta</div>
+    <h2 class="reveal d1">Así es, paso a paso</h2>
+    <p class="sub reveal d2">Sin sorpresas: sabés qué va a pasar antes de sentarte en el sillón.</p>
+    <div class="steps" id="steps">
+      <div class="stp"><div class="n">1</div><h3>Charlamos</h3><p>Nos contás qué te pasa, tus miedos y tus experiencias anteriores.</p></div>
+      <div class="stp"><div class="n">2</div><h3>Revisamos</h3><p>Un control completo con equipamiento actual, explicándote lo que vemos.</p></div>
+      <div class="stp"><div class="n">3</div><h3>Planificamos</h3><p>Armamos juntos un plan con tiempos y costos claros. Vos decidís.</p></div>
+      <div class="stp"><div class="n">4</div><h3>Te acompañamos</h3><p>Seguimiento en cada etapa, también después del tratamiento.</p></div>
+    </div>
+    <div class="bar"><i id="barFill"></i></div>
+  </div>
+</section>
+
+<section id="tratamientos" style="background:var(--niebla)">
+  <div class="wrap">
+    <div class="kicker reveal">Tratamientos</div>
+    <h2 class="reveal d1">Lo que hacemos</h2>
+    <div class="ttabs reveal" id="ttabs"></div>
+    <div class="tpanel reveal" id="tpanel"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="kicker reveal">Pacientes</div>
+    <h2 class="reveal d1">Lo que más destacan</h2>
+    <p class="sub reveal d2">Un resumen de lo que repiten las reseñas en Google.</p>
+    <div class="quotes">
+      <div class="q reveal"><div class="s">★★★★★</div><p>Pacientes que llegaron con miedo por malas experiencias y hoy van tranquilos.</p></div>
+      <div class="q reveal d1"><div class="s">★★★★★</div><p>Calidez, paciencia y explicaciones claras en cada tratamiento.</p></div>
+      <div class="q reveal d2"><div class="s">★★★★★</div><p>Consultorio equipado, puntualidad y la vista al río como bonus.</p></div>
+    </div>
+    <p style="margin-top:18px"><a class="btn btn-line btn-sm" href="https://www.google.com/maps/search/?api=1&query=Odontologia+Dra.+Ver%C3%B3nica+Corona+Vicente+L%C3%B3pez" target="_blank" rel="noopener">Ver las reseñas en Google ↗</a></p>
+  </div>
+</section>
+
+<section id="turnos" style="padding-top:10px">
+  <div class="wrap">
+    <div class="booking reveal">
+      <div>
+        <div class="kicker" style="color:var(--oro)">Turnos online</div>
+        <h2>Elegí tu turno</h2>
+        <p class="sub">Elegí día, horario y motivo. Te confirmamos por WhatsApp.</p>
+        <div class="step">1 · Día</div>
+        <div class="days" id="days"></div>
+        <div class="step">2 · Horario</div>
+        <div class="times" id="times"></div>
+      </div>
+      <div>
+        <div class="step">3 · Tus datos</div>
+        <select id="motivo"></select>
+        <input id="nombre" placeholder="Nombre y apellido">
+        <input id="nota" placeholder="¿Algo que quieras contarnos? (opcional)">
+        <div class="summary" id="summary">Elegí un día y un horario.</div>
+        <button class="btn btn-wa" id="reservar" style="width:100%">Solicitar turno por WhatsApp</button>
+        <p style="font-size:12px;color:#8d97b8;margin-top:10px">El turno queda confirmado cuando el consultorio te responde.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:10px">
+  <div class="wrap">
+    <div class="kicker reveal">Preguntas frecuentes</div>
+    <h2 class="reveal d1">Antes de venir</h2>
+    <div class="faq reveal d2" id="faqList"></div>
+  </div>
+</section>
+
+<section id="contacto" style="background:var(--niebla)">
+  <div class="wrap">
+    <div class="kicker reveal">Contacto</div>
+    <h2 class="reveal d1">Horarios y cómo llegar</h2>
+    <div class="info">
+      <div class="box reveal">
+        <div class="status" id="status"></div>
+        <table class="hours" id="hours"></table>
+        <p style="margin-top:16px">📍 <b>Av. Maipú 1585, piso 10 C, Vicente López</b><br>📞 <a href="tel:+5491150359967">11 5035-9967</a></p>
+        <div class="btns" style="margin-top:16px;justify-content:flex-start">
+          <a class="btn btn-wa btn-sm" data-wa="Hola Vero! Quería hacer una consulta." href="#">WhatsApp</a>
+          <a class="btn btn-azul btn-sm" href="https://www.google.com/maps/dir/?api=1&destination=Av.+Maip%C3%BA+1585+Vicente+L%C3%B3pez" target="_blank" rel="noopener">Cómo llegar</a>
+        </div>
+      </div>
+      <div class="map reveal d1"><iframe loading="lazy" title="Mapa" src="https://maps.google.com/maps?q=Av.%20Maip%C3%BA%201585%2C%20Vicente%20L%C3%B3pez&z=16&output=embed"></iframe></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© Dra. Verónica Corona · Odontología · Av. Maipú 1585</span>
+    <span>Demo diseñada por <b>[Tu nombre]</b></span>
+  </div>
+</footer>
+
+<a class="fab" data-wa="Hola Vero! Quería pedir un turno." href="#" aria-label="WhatsApp">
+  <svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.5.7 4.9 2 7L3 29l6.6-2.2c2 1.1 4.2 1.7 6.4 1.7 7 0 12.7-5.6 12.7-12.6S23 3 16 3zm0 23.1c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1.3 1.3-3.8-.3-.4c-1.2-1.8-1.8-3.8-1.8-5.9 0-5.8 4.8-10.5 10.7-10.5s10.7 4.7 10.7 10.5S21.9 26.1 16 26.1z"/></svg>
+</a>
+<div class="toast" id="toast"></div>
+
+<script>
+  // ⚠️ Confirmar con el consultorio que este número tenga WhatsApp
+  const WA = "5491150359967";
+  const $ = id => document.getElementById(id);
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const waLink = t => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+  let toastT;
+  function toast(t){ const el=$("toast"); el.textContent=t; el.classList.add("show"); clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove("show"),1800); }
+
+  /* ---------- Termómetro del miedo ---------- */
+  const FEAR = [
+    {c:"#bbf7d0", m:"M60 125 Q100 160 140 125", s:0, t:"¡Genial! Venís tranquilo", l:["Hacemos un control completo y te contamos todo lo que vemos.","Turnos puntuales: sin esperas.","Te llevás un plan claro para mantener tu sonrisa."]},
+    {c:"#d9f99d", m:"M62 128 Q100 150 138 128", s:0, t:"Un poco de nervios es normal", l:["Antes de empezar te explicamos cada paso.","Podés pedir una pausa cuando quieras.","Empezamos por lo más simple."]},
+    {c:"#fde68a", m:"M62 132 L138 132", s:.5, t:"Lo vamos a hacer a tu ritmo", l:["Primera consulta sin tratamiento: solo charlar y revisar.","Te mostramos los instrumentos y te contamos qué sentís en cada paso.","Anestesia cuidada y avisos antes de cada paso."]},
+    {c:"#fdba74", m:"M64 138 Q100 118 136 138", s:1, t:"Muchos pacientes llegaron así", l:["Varias reseñas cuentan que llegaron con miedo por malas experiencias.","Turnos largos, sin apuro, y una señal acordada para frenar.","Acompañamiento en cada etapa, también después."]},
+    {c:"#fca5a5", m:"M64 142 Q100 112 136 142", s:1, t:"Entendemos el pánico. Empecemos con una charla", l:["Primer encuentro solo para conocernos, sin sillón.","Vamos de a poco y vos decidís cuándo avanzar.","Podés venir acompañado."]}
+  ];
+  function setFear(v){
+    const f = FEAR[v];
+    $("faceBg").setAttribute("fill", f.c); $("mouth").setAttribute("d", f.m); $("sweat").setAttribute("opacity", f.s);
+    $("fearMsg").innerHTML = `<div class="fade"><h3>${f.t}</h3><ul>${f.l.map(x=>`<li>${x}</li>`).join("")}</ul><button class="btn btn-azul btn-sm" id="fearBtn">Pedir turno tranquilo</button></div>`;
+    $("fearBtn").onclick = ()=>{ $("nota").value = `Nivel de miedo: ${["nada","un poco","bastante","mucho","pánico"][v]}`; setMotivo(v>=3 ? "Primera charla (tengo miedo)" : "Primera consulta"); };
+  }
+  $("fearRange").addEventListener("input", e=>setFear(+e.target.value));
+  setFear(0);
+
+  /* ---------- Pasos animados ---------- */
+  const stps = document.querySelectorAll(".stp");
+  let stepI = 0, stepTimer = null;
+  function showStep(i){ stps.forEach((s,k)=>s.classList.toggle("active", k===i)); $("barFill").style.width = ((i+1)/stps.length*100)+"%"; }
+  stps.forEach((s,k)=>s.addEventListener("mouseenter", ()=>{ clearInterval(stepTimer); showStep(k); }));
+  const stepIO = new IntersectionObserver(es=>{ if(es[0].isIntersecting && !stepTimer){ showStep(0); stepTimer = setInterval(()=>{ stepI=(stepI+1)%stps.length; showStep(stepI); }, 2200); } }, {threshold:.4});
+  stepIO.observe($("steps"));
+
+  /* ---------- Tratamientos ---------- */
+  const TRAT = [
+    {ic:"🪥", n:"Control y limpieza", d:"Revisión completa, limpieza profesional y consejos de cuidado en casa. Ideal cada 6 meses."},
+    {ic:"🦷", n:"Arreglos", d:"Tratamos caries y piezas dañadas con materiales del color del diente."},
+    {ic:"🔬", n:"Conductos", d:"Tratamiento de conducto cuidado, para conservar tu pieza y sacarte el dolor."},
+    {ic:"✨", n:"Estética", d:"Blanqueamiento y mejoras en la forma y el color de tus dientes."},
+    {ic:"🔩", n:"Implantes", d:"Planificación con estudios previos y seguimiento en cada etapa."},
+    {ic:"👧", n:"Familia", d:"Atendemos a grandes y chicos. Muchos pacientes vienen desde que eran chicos."}
+  ];
+  $("ttabs").innerHTML = TRAT.map((t,i)=>`<button class="ttab ${i===0?"on":""}" data-i="${i}">${t.ic} ${t.n}</button>`).join("");
+  function showT(i){
+    const t = TRAT[i];
+    $("tpanel").innerHTML = `<div class="big fade">${t.ic}</div><div class="fade"><h3>${t.n}</h3><p>${t.d}</p><button class="btn btn-azul btn-sm" data-turno="${t.n}">Pedir turno para esto</button></div>`;
+  }
+  $("ttabs").addEventListener("click", e=>{
+    const b = e.target.closest(".ttab"); if(!b) return;
+    document.querySelectorAll(".ttab").forEach(x=>x.classList.remove("on")); b.classList.add("on"); showT(+b.dataset.i);
+  });
+  $("tpanel").addEventListener("click", e=>{ const b=e.target.closest("[data-turno]"); if(b) setMotivo(b.dataset.turno); });
+  showT(0);
+
+  /* ---------- Turnos ---------- */
+  const H = {0:[],1:[[510,1110]],2:[[510,1110]],3:[[510,1110]],4:[],5:[[510,1110]],6:[]};
+  const DIAS = ["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"];
+  const DIAS_L = ["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+  const MESES = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+  const HORAS = ["08:30","09:30","10:30","11:30","13:00","14:00","15:00","16:00","17:30"];
+  const MOTIVOS = ["Primera consulta","Primera charla (tengo miedo)","Control y limpieza","Arreglos","Conductos","Estética","Implantes","Familia","Urgencia"];
+  let selDay = null, selTime = null;
+  const nowBA = () => new Date(new Date().toLocaleString("en-US",{timeZone:"America/Argentina/Buenos_Aires"}));
+  const opts = [];
+  { const d = nowBA(); d.setHours(0,0,0,0); while(opts.length<10){ d.setDate(d.getDate()+1); if(H[d.getDay()].length) opts.push(new Date(d)); } }
+  $("days").innerHTML = opts.map((d,i)=>`<button class="day" data-i="${i}"><small>${DIAS[d.getDay()]}</small><b>${d.getDate()}</b><small>${MESES[d.getMonth()]}</small></button>`).join("");
+  $("motivo").innerHTML = MOTIVOS.map(m=>`<option>${m}</option>`).join("");
+  function renderTimes(){
+    const seed = selDay===null ? 0 : opts[selDay].getDate();
+    $("times").innerHTML = HORAS.map((h,i)=>{
+      const busy = selDay!==null && ((seed*5 + i*3) % 4 === 0);
+      const off = busy || selDay===null;
+      return `<button class="time ${selTime===h?"on":""}" data-h="${h}" ${off?"disabled style=\"opacity:.35;cursor:not-allowed\"":""}>${h}</button>`;
+    }).join("");
+  }
+  $("days").addEventListener("click", e=>{
+    const b = e.target.closest(".day"); if(!b) return;
+    document.querySelectorAll(".day").forEach(x=>x.classList.remove("on")); b.classList.add("on");
+    selDay = +b.dataset.i; selTime = null; renderTimes(); summary();
+  });
+  $("times").addEventListener("click", e=>{ const b=e.target.closest(".time"); if(!b || b.disabled) return; selTime=b.dataset.h; renderTimes(); summary(); });
+  ["motivo","nombre","nota"].forEach(id=>$(id).addEventListener("input", summary));
+  function fecha(){ const d = opts[selDay]; return `${DIAS_L[d.getDay()]} ${d.getDate()} de ${MESES[d.getMonth()]}`; }
+  function summary(){
+    $("summary").innerHTML = selDay===null ? "Elegí un día y un horario." :
+      `📅 <b>${fecha()}</b>${selTime?` a las <b>${selTime}</b>`:" · elegí un horario"}<br>🦷 ${$("motivo").value}${$("nombre").value?`<br>👤 ${$("nombre").value}`:""}`;
+  }
+  function setMotivo(m){
+    $("motivo").value = m; summary();
+    $("turnos").scrollIntoView({behavior: reduceMotion?"auto":"smooth"});
+    toast("Motivo elegido: " + m);
+  }
+  $("reservar").onclick = ()=>{
+    if(selDay===null || !selTime){ toast("Elegí un día y un horario 📅"); return; }
+    let msg = `Hola Vero! Quiero solicitar un turno:\n\n📅 ${fecha()} a las ${selTime}\n🦷 Motivo: ${$("motivo").value}`;
+    if($("nombre").value.trim()) msg += `\n👤 ${$("nombre").value.trim()}`;
+    if($("nota").value.trim()) msg += `\n📝 ${$("nota").value.trim()}`;
+    window.open(waLink(msg), "_blank");
+  };
+  renderTimes();
+
+  /* ---------- FAQ ---------- */
+  const FAQ = [
+    ["Le tengo mucho miedo al dentista, ¿qué hago?","Contanos en el turno. Podemos arrancar con una charla sin tratamiento y avanzar a tu ritmo."],
+    ["¿Hay que esperar mucho?","Trabajamos con turnos puntuales para que no tengas que esperar."],
+    ["¿Atienden chicos?","Sí, atendemos a toda la familia."],
+    ["¿Qué días atienden?","Lunes, martes, miércoles y viernes de 8:30 a 18:30."],
+    ["¿Aceptan obras sociales?","Consultanos por WhatsApp con tu cobertura y te confirmamos."]
+  ];
+  $("faqList").innerHTML = FAQ.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join("");
+  $("faqList").addEventListener("toggle", e=>{ if(e.target.open) document.querySelectorAll("#faqList details").forEach(d=>{ if(d!==e.target) d.open=false; }); }, true);
+
+  /* ---------- Horarios en vivo ---------- */
+  const NOMBRES = ["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
+  const hhmm = m => `${String(Math.floor(m/60)).padStart(2,"0")}:${String(m%60).padStart(2,"0")}`;
+  const dur = m => m>=60 ? `${Math.floor(m/60)} h ${m%60} min` : `${m} min`;
+  function renderHours(){
+    const n = nowBA(), d = n.getDay(), m = n.getHours()*60+n.getMinutes();
+    $("hours").innerHTML = [1,2,3,4,5,6,0].map(i=>{
+      const r = H[i]; const txt = r.length ? r.map(x=>`${hhmm(x[0])} – ${hhmm(x[1])}`).join(", ") : "Cerrado";
+      return `<tr class="${i===d?"today":""}"><td>${NOMBRES[i]}${i===d?" (hoy)":""}</td><td>${txt}</td></tr>`;
+    }).join("");
+    const cur = H[d].find(x=>m>=x[0] && m<x[1]);
+    if(cur){
+      $("status").className="status si"; $("status").innerHTML=`<span style="font-size:24px">🟢</span><div><b>Atendiendo ahora</b>Cierra en ${dur(cur[1]-m)}</div>`;
+      $("heroDot").classList.remove("off"); $("heroStatus").textContent="Atendiendo ahora · frente al río";
+    } else {
+      let msg=""; const later = H[d].find(x=>x[0]>m);
+      if(later) msg = `Abre hoy a las ${hhmm(later[0])}`;
+      else { for(let k=1;k<=7;k++){ const dd=(d+k)%7; if(H[dd].length){ msg=`Abre ${k===1?"mañana":"el "+NOMBRES[dd].toLowerCase()} a las ${hhmm(H[dd][0][0])}`; break; } } }
+      $("status").className="status no"; $("status").innerHTML=`<span style="font-size:24px">🔴</span><div><b>Cerrado ahora</b>${msg}. Igual podés pedir turno online.</div>`;
+      $("heroDot").classList.add("off"); $("heroStatus").textContent="Cerrado · " + msg;
+    }
+  }
+  renderHours(); setInterval(renderHours, 60000);
+
+  /* ---------- WhatsApp, contadores, reveal ---------- */
+  document.querySelectorAll("[data-wa]").forEach(a=>{ a.href = waLink(a.dataset.wa); a.target="_blank"; a.rel="noopener"; });
+  setTimeout(()=>document.querySelectorAll("[data-count]").forEach(el=>{
+    const target=+el.dataset.count, dec=+(el.dataset.dec||0), plus=el.dataset.plus||"", t0=performance.now();
+    (function f(t){ const p=Math.min(1,(t-t0)/1500), e=1-Math.pow(1-p,3);
+      el.textContent=(target*e).toLocaleString("es-AR",{minimumFractionDigits:dec,maximumFractionDigits:dec})+(p===1?plus:"");
+      if(p<1) requestAnimationFrame(f); })(t0);
+  }), 300);
+  const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }),{threshold:.12});
+  document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+  function onScroll(){ const h=document.documentElement.scrollHeight-innerHeight; $("progress").style.width=(scrollY/h*100)+"%"; $("nav").classList.toggle("scrolled", scrollY>20); }
+  addEventListener("scroll", onScroll, {passive:true}); onScroll();
+</script>
+</body>
+</html>
